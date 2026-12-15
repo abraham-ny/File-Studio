@@ -1,0 +1,5 @@
+{"schema_version":1,"id":"directory-tree-cloner","family":"directory-tree-cloner","name":"Directory Tree Cloner",
+ "version":"1.0.0","description":"Capture a folder's structure as compact JSON and browse it later. File contents are never copied.",
+ "publisher":"FileStudio","type":"module","edition":"free","executable":"directory-tree-cloner","protocol":1,
+ "presentation":{"mode":"shell-tab","template":"scanner","category":"scan"},
+ "capabilities":["file-read","file-create","tree-browse"],"minimum_shell_version":"3.0.0","ui":"ui.json"}

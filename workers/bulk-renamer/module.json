@@ -1,0 +1,5 @@
+{"schema_version":1,"id":"bulk-renamer","family":"bulk-renamer","name":"Bulk Renamer","version":"1.0.0",
+ "description":"Rename many files and folders at once. Always shows a preview first, never overwrites, and can be undone.",
+ "publisher":"FileStudio","type":"module","edition":"free","executable":"bulk-renamer","protocol":1,
+ "presentation":{"mode":"shell-tab","template":"file-processor","category":"file-tools"},
+ "capabilities":["file-read","file-rename","undo"],"minimum_shell_version":"3.0.0","ui":"ui.json"}

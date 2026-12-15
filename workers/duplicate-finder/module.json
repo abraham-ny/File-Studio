@@ -1,0 +1,5 @@
+{"schema_version":1,"id":"duplicate-finder","family":"duplicate-finder","name":"Duplicate Finder","version":"1.0.0",
+ "description":"Find identical files. By default it only reports; extra copies can be moved to quarantine (never deleted) and restored.",
+ "publisher":"FileStudio","type":"module","edition":"free","executable":"duplicate-finder","protocol":1,
+ "presentation":{"mode":"shell-tab","template":"scanner","category":"scan"},
+ "capabilities":["file-read","file-move","undo"],"minimum_shell_version":"3.0.0","ui":"ui.json"}

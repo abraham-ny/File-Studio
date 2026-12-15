@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "versions": [
+    {
+      "version": "3.0.0",
+      "date": "2026-12-16",
+      "title": "FileStudio 3",
+      "changes": [
+        {"type": "new", "text": "A new modular FileStudio: each tool is a separate module that runs on its own and can be updated without reinstalling the app."},
+        {"type": "new", "text": "A marketplace for finding, installing, rating and removing modules from other publishers."},
+        {"type": "new", "text": "A Watch List and Ignore List, FileShare for sending files over your local network, reminders, cleanup tools and a notification centre."},
+        {"type": "new", "text": "Updates for modules and for the app itself, checked against published checksums. Installers include their own Java runtime."},
+        {"type": "new", "text": "Optional anonymous usage statistics, off unless you turn them on, with a view of exactly what would be sent."}
+      ]
+    },
+    {
+      "version": "3.0.0-phase10",
+      "date": "2026-12-15",
+      "title": "Installers and releases",
+      "changes": [
+        {"type": "new", "text": "FileStudio now comes with its own Java runtime and installers for Windows, macOS and Linux."},
+        {"type": "new", "text": "Settings, Updates can start the installer of a downloaded app update (Install and restart)."},
+        {"type": "improved", "text": "Installed copies keep their modules in your data folder, so module updates work even when the program folder is read-only."}
+      ]
+    },
+    {
+      "version": "3.0.0-phase9",
+      "date": "2026-12-14",
+      "title": "Optional anonymous statistics",
+      "changes": [
+        {"type": "new", "text": "Settings, Privacy now has an opt-in switch for anonymous usage statistics. It is off, and you can see exactly what would be sent, and reset the random ID, at any time."},
+        {"type": "improved", "text": "Nothing is sent unless you tick the box and a statistics address is set. File names, folder paths, contents and job inputs are never part of it."}
+      ]
+    },
+    {
+      "version": "3.0.0-phase8",
+      "date": "2026-12-13",
+      "title": "Services and system notifications",
+      "changes": [
+        {"type": "new", "text": "Notifications can now appear as native system notifications when the FileStudio window is hidden or minimised (Settings, Notifications). If the system cannot show one, FileStudio's own popup is used."},
+        {"type": "new", "text": "Settings, Services lists the helpers that run in the background, their version and state, and lets you start, stop or restart them and choose whether they start with FileStudio."},
+        {"type": "improved", "text": "The Watch List's background watcher is now supervised: one copy at a time, health checks, and automatic restarts with a growing delay if it crashes."}
+      ]
+    },
+    {
+      "version": "3.0.0-phase7",
+      "date": "2026-12-13",
+      "title": "Marketplace",
+      "changes": [
+        {"type": "new", "text": "Marketplace: browse modules from other publishers in a grid or a list, search by name, publisher, tag or description, see ratings, download counts and what each module does, then install, update or remove it. Set the marketplace address under Settings, Updates."},
+        {"type": "new", "text": "Each package is checked against its published SHA-256 before anything is unpacked. Modules that were banned or marked risky are shown with the reason, cannot be installed, and will not run if they were already installed."},
+        {"type": "new", "text": "Rate the modules you have installed."}
+      ]
+    },
+    {
+      "version": "3.0.0-phase6b",
+      "date": "2026-12-13",
+      "title": "Updater",
+      "changes": [
+        {"type": "new", "text": "A separate updater program installs module updates from the module release repository. Each module can have its own build per system, so a fix can ship for Windows while Linux stays as it is. Every file is checked against its size and SHA-256 before it is used (Settings, Updates)."},
+        {"type": "new", "text": "Full application updates are checked against the app repository. A download is verified and saved; installing it replaces everything, modules included."},
+        {"type": "new", "text": "Three months after FileStudio is installed or updated it asks you to check for a new version before you continue. If there is none, the next check is three months later."},
+        {"type": "changed", "text": "There is no rollback: only the newest version of a module is kept."}
+      ]
+    },
+    {
+      "version": "3.0.0-phase5e",
+      "date": "2026-12-12",
+      "title": "FileShare",
+      "changes": [
+        {"type": "new", "text": "FileShare: share chosen folders read-only with phones and other computers on your local network. Other devices open a web page by address, by scanning a QR code, or by a .local name where their system supports it. Find it in the toolbar or on Home."},
+        {"type": "new", "text": "Safe by default: sharing never starts by itself, an access key is required, only devices on your private network are served, key and password files are never shared, and it stops by itself after one hour (you can change this)."}
+      ]
+    },
+    {
+      "version": "3.0.0-phase5d",
+      "date": "2026-12-11",
+      "title": "Runs in the background, storage chart",
+      "changes": [
+        {"type": "new", "text": "Background mode: closing the window can keep FileStudio running in the system tray, so folder watching, scheduled cleanups and reminders keep working. Open or quit it from the tray icon. Turn it off under Settings, General."},
+        {"type": "new", "text": "Optional start at login (installed app only): starts hidden in the tray. You choose this in the setup wizard or in Settings."},
+        {"type": "new", "text": "The Home page shows a chart of how much space each kind of file uses (videos, images, audio, documents, archives, code, other) in your home folder, with quick actions such as Find large videos, Clean up leftovers, Organize files and Remove duplicates. The first scan starts only when you press the button; it only reads file names and sizes."},
+        {"type": "changed", "text": "Starting FileStudio a second time now brings the running window forward instead of showing a message."},
+        {"type": "changed", "text": "Cleanup schedule and reminders no longer require the window to be open, as long as FileStudio is running in the tray."}
+      ]
+    },
+    {
+      "version": "3.0.0-phase5b",
+      "date": "2026-12-11",
+      "title": "Cleanup, reminders and first-time setup",
+      "changes": [
+        {"type": "new", "text": "Cleanup: removes old temporary files, crash reports, thumbnail caches and old logs. It scans first and deletes only after you confirm."},
+        {"type": "new", "text": "Cleanup schedule: choose daily, weekly, monthly or your own number of days, and whether FileStudio asks first or cleans by itself and then tells you what it removed. It only runs while FileStudio is open."},
+        {"type": "new", "text": "Occasional reminders (by default at most two a week, never the same one twice in two weeks) to free up space, look for duplicates or set up the Watch List. They can be turned off in Settings."},
+        {"type": "new", "text": "Repo Finder: lists the Git, Mercurial and Subversion repositories in a folder."},
+        {"type": "new", "text": "Disk Tools for Windows: drive list, error check, fragmentation analysis, optimize and rename. This part has not been tested on Windows yet."},
+        {"type": "new", "text": "A short first-time setup and this What's new window."}
+      ]
+    },
+    {
+      "version": "3.0.0-phase5",
+      "date": "2026-12-10",
+      "title": "Watch List, dashboard and notifications",
+      "changes": [
+        {"type": "new", "text": "Watch List and Ignore List in the toolbar: watch folders and get an alert when large or sensitive files appear or many files change at once."},
+        {"type": "new", "text": "A dashboard with statistics, recent activity and quick actions, and popup notifications in their own borderless window."},
+        {"type": "new", "text": "Archive Manager, Duplicate Finder, Storage Analyzer and File Organizer, with undo for jobs that move files."},
+        {"type": "fixed", "text": "Folders are now renamed after their contents, so renaming folders and files together works and can be undone."},
+        {"type": "fixed", "text": "Several safety fixes in undo, archive extraction and folder watching found in a code review."}
+      ]
+    }
+  ]
+}

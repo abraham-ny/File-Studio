@@ -1,0 +1,12 @@
+{"schema_version":1,"controls":[
+ {"id":"action","type":"dropdown","label":"What to do","default":"scan","options":[
+   {"value":"scan","label":"Scan only (nothing is deleted)"},
+   {"value":"clean","label":"Clean up (deletes files for good)"}]},
+ {"id":"categories","type":"multiselect","label":"Look for","default":["temp","crash-dumps","thumbnails"],"options":[
+   {"value":"temp","label":"Temporary files"},
+   {"value":"crash-dumps","label":"Crash dumps and reports"},
+   {"value":"thumbnails","label":"Thumbnail cache"},
+   {"value":"logs","label":"Old log files"},
+   {"value":"trash","label":"Trash (old items; cannot be recovered)"}]},
+ {"id":"min_age_days","type":"number","label":"Only files older than (days)","default":7,"min":0,"max":3650},
+ {"id":"confirm","type":"checkbox","label":"I understand that cleaning deletes files and they cannot be restored","default":false,"visible_when":{"control":"action","equals":"clean"}}]}

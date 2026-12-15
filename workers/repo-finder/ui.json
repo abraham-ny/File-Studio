@@ -1,0 +1,6 @@
+{"schema_version":1,"controls":[
+ {"id":"max_depth","type":"number","label":"Search depth (folders)","default":6,"min":1,"max":30},
+ {"id":"stale_days","type":"number","label":"Flag repositories idle for (days, 0 = off)","default":0,"min":0,"max":3650},
+ {"id":"only_local","type":"checkbox","label":"Only repositories without a remote","default":false},
+ {"id":"nested","type":"checkbox","label":"Also look inside repositories","default":false},
+ {"id":"include_hidden","type":"checkbox","label":"Include hidden folders","default":false,"default_from":"files.includeHidden"}]}

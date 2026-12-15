@@ -1,0 +1,8 @@
+{"schema_version":1,"controls":[
+ {"id":"mode","type":"dropdown","label":"Behaviour","default":"count","options":[
+   {"value":"count","label":"Count"},{"value":"fail","label":"Fail"},
+   {"value":"crash","label":"Crash"},{"value":"ignore-cancel","label":"Ignore cancel"}]},
+ {"id":"steps","type":"number","label":"Steps","default":20,"min":1,"max":100000,"visible_when":{"control":"mode","equals":"count"}},
+ {"id":"delay_ms","type":"slider","label":"Delay per step (ms)","default":100,"min":0,"max":1000},
+ {"id":"verbose","type":"toggle","label":"List each step","default":false},
+ {"id":"label","type":"text","label":"Step label","default":"demo","maxLength":200,"visible_when":{"control":"verbose","equals":true}}]}

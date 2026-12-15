@@ -1,0 +1,5 @@
+lib/
+out/
+out-shots/
+*.db
+*.log

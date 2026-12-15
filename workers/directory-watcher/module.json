@@ -1,0 +1,5 @@
+{"schema_version":1,"id":"directory-watcher","family":"directory-watcher","name":"Directory Watcher","version":"1.0.0",
+ "description":"Background worker behind Watch List. Reports created, changed and deleted files and flags large or sensitive ones.",
+ "publisher":"FileStudio","type":"module","edition":"free","executable":"directory-watcher","protocol":1,
+ "presentation":{"mode":"background","template":"utility","category":"monitor"},
+ "capabilities":["file-read","monitor"],"minimum_shell_version":"3.0.0"}

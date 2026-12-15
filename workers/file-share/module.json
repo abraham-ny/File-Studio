@@ -1,0 +1,5 @@
+{"schema_version":1,"id":"file-share","family":"file-share","name":"FileShare","version":"1.0.0",
+ "description":"Share folders read-only with phones and other computers on your local network, through a web page with an address, QR code and access key.",
+ "publisher":"FileStudio","type":"module","edition":"free","executable":"file-share","protocol":1,
+ "presentation":{"mode":"background","template":"utility","category":"share"},
+ "capabilities":["file-read","network-local"],"minimum_shell_version":"3.0.0"}

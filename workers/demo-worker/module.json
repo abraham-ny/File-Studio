@@ -1,0 +1,5 @@
+{"schema_version":1,"id":"demo-worker","family":"demo-worker","name":"Demo Worker","version":"1.0.0",
+ "description":"Development tool that exercises progress, cancellation and failure. Touches no files.",
+ "publisher":"FileStudio","type":"module","edition":"free","executable":"demo-worker","protocol":1,
+ "presentation":{"mode":"shell-tab","template":"utility","category":"file-tools"},
+ "capabilities":[],"minimum_shell_version":"3.0.0","ui":"ui.json"}

@@ -1,0 +1,5 @@
+{"schema_version":1,"id":"storage-analyzer","family":"storage-analyzer","name":"Storage Analyzer","version":"1.0.0",
+ "description":"See what uses the space in a folder: biggest files, biggest folders and totals by file type.",
+ "publisher":"FileStudio","type":"module","edition":"free","executable":"storage-analyzer","protocol":1,
+ "presentation":{"mode":"shell-tab","template":"scanner","category":"scan"},
+ "capabilities":["file-read"],"minimum_shell_version":"3.0.0","ui":"ui.json"}

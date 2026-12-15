@@ -1,0 +1,6 @@
+{"schema_version":1,"id":"disk-tools","family":"disk-tools","name":"Disk Tools","version":"1.0.0",
+ "description":"List drives, check them for errors, analyze fragmentation, optimize and rename. Windows only.",
+ "publisher":"FileStudio","type":"module","edition":"free","executable":"disk-tools","protocol":1,
+ "platforms":["windows"],
+ "presentation":{"mode":"shell-tab","template":"utility","category":"scan","icon":"disk"},
+ "capabilities":["disk-read","disk-write","run-system-tools"],"minimum_shell_version":"3.0.0","ui":"ui.json"}

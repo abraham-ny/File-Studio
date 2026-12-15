@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "categories": [
+    {"name":"Documents","folder":"Documents","extensions":["pdf","doc","docx","txt","rtf","odt","ppt","pptx","xls","xlsx","csv","html","mhtml","mdb","accdb"]},
+    {"name":"Images","folder":"Images","extensions":["jpg","jpeg","jpe","jfif","png","gif","bmp","webp","svg","ico"]},
+    {"name":"Videos","folder":"Videos","extensions":["mp4","mkv","webm","mov","avi","wmv","ts"]},
+    {"name":"Audio","folder":"Audio","extensions":["mp3","wav","ogg","flac","m4a","aac","aud","m3u"]},
+    {"name":"Archives","folder":"Archives","extensions":["zip","rar","7z","tar","gz","bz2","xz","iso"]},
+    {"name":"Applications","folder":"Applications","extensions":["exe","msi","com","bat","apk","aar","jar","app","sh","deb","rpm"]},
+    {"name":"Other","folder":"Other","extensions":[]}
+  ]
+}

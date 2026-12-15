@@ -1,0 +1,5 @@
+{"schema_version":1,"id":"repo-finder","family":"repo-finder","name":"Repo Finder","version":"1.0.0",
+ "description":"Find Git, Mercurial and Subversion repositories in a folder: branch, remote address and last activity.",
+ "publisher":"FileStudio","type":"module","edition":"free","executable":"repo-finder","protocol":1,
+ "presentation":{"mode":"shell-tab","template":"scanner","category":"scan","icon":"repo"},
+ "capabilities":["file-read"],"minimum_shell_version":"3.0.0","ui":"ui.json"}

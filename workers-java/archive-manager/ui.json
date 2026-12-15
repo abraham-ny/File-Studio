@@ -1,0 +1,99 @@
+{
+ "schema_version": 1,
+ "controls": [
+  {
+   "id": "action",
+   "type": "dropdown",
+   "label": "What to do",
+   "default": "list",
+   "options": [
+    {
+     "value": "list",
+     "label": "List contents"
+    },
+    {
+     "value": "test",
+     "label": "Test (check for damage)"
+    },
+    {
+     "value": "extract",
+     "label": "Extract"
+    },
+    {
+     "value": "create",
+     "label": "Create an archive from the folder"
+    }
+   ]
+  },
+  {
+   "id": "conflict",
+   "type": "dropdown",
+   "label": "If a file already exists",
+   "default": "rename",
+   "options": [
+    {
+     "value": "rename",
+     "label": "Keep both (add a number)"
+    },
+    {
+     "value": "skip",
+     "label": "Skip it"
+    }
+   ]
+  },
+  {
+   "id": "format",
+   "type": "dropdown",
+   "label": "Format",
+   "default": "zip",
+   "visible_when": {
+    "control": "action",
+    "equals": "create"
+   },
+   "options": [
+    {
+     "value": "zip",
+     "label": "zip"
+    },
+    {
+     "value": "tar.gz",
+     "label": "tar.gz"
+    },
+    {
+     "value": "tar.xz",
+     "label": "tar.xz"
+    },
+    {
+     "value": "tar.bz2",
+     "label": "tar.bz2"
+    },
+    {
+     "value": "tar",
+     "label": "tar"
+    },
+    {
+     "value": "7z",
+     "label": "7z"
+    }
+   ]
+  },
+  {
+   "id": "include_root",
+   "type": "checkbox",
+   "label": "Put everything inside a folder named after the source",
+   "default": true,
+   "visible_when": {
+    "control": "action",
+    "equals": "create"
+   }
+  },
+  {
+   "id": "max_gb",
+   "type": "number",
+   "label": "Stop if extracted size exceeds (GB)",
+   "default": 20,
+   "min": 1,
+   "max": 1000
+  }
+ ]
+}

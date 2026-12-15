@@ -1,0 +1,3 @@
+{"schema_version":1,"controls":[
+ {"id":"top","type":"number","label":"Entries per list","default":25,"min":1,"max":500},
+ {"id":"include_hidden","type":"checkbox","label":"Include hidden files","default":false,"default_from":"files.includeHidden"}]}

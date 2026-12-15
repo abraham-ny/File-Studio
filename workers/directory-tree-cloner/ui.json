@@ -1,0 +1,13 @@
+{"schema_version":1,"controls":[
+ {"id":"output_dir","type":"directory","label":"Save in (empty: your home folder)"},
+ {"id":"file_name","type":"text","label":"File name (optional)","maxLength":150},
+ {"type":"separator"},
+ {"id":"include_size","type":"checkbox","label":"Record file sizes","default":false},
+ {"id":"include_modified","type":"checkbox","label":"Record modified times","default":false},
+ {"type":"separator"},
+ {"id":"include_hidden","type":"checkbox","label":"Include hidden files","default":false,"default_from":"files.includeHidden"},
+ {"id":"skip_temporary","type":"checkbox","label":"Skip temporary files","default":true},
+ {"id":"skip_links","type":"checkbox","label":"Leave out symbolic links","default":false},
+ {"id":"follow_links","type":"checkbox","label":"Follow symbolic links","default":false,"default_from":"files.followSymlinks","visible_when":{"control":"skip_links","equals":false}},
+ {"id":"exclude_dirs","type":"text","label":"Skip folders (comma separated)","maxLength":1000},
+ {"id":"exclude_extensions","type":"file-types","label":"Skip file types"}]}

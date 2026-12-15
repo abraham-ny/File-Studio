@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml/1" fx:id="root" styleClass="app">
+  <BorderPane>
+    <top>
+      <ToolBar fx:id="toolbar">
+        <Button fx:id="sidebarButton" accessibleText="Toggle sidebar"/>
+        <Label text="FileStudio" styleClass="app-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="shareButton" text="FileShare"/>
+        <Button fx:id="watchButton" text="Watch List"/>
+        <Button fx:id="ignoreButton" text="Ignore List"/>
+        <Button fx:id="openFolderButton" text="Open folder"/>
+        <Button fx:id="themeButton" accessibleText="Switch light or dark theme"/>
+        <Button fx:id="settingsButton" accessibleText="Settings"/>
+      </ToolBar>
+    </top>
+    <left><StackPane fx:id="sidebarHolder"/></left>
+    <center><TabPane fx:id="workspace"/></center>
+    <bottom>
+      <HBox styleClass="status-bar">
+        <Label fx:id="statusLabel"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="folderLabel" textOverrun="LEADING_ELLIPSIS"/>
+        <ProgressBar fx:id="activityBar" visible="false" managed="false"/>
+        <Label fx:id="jobsLabel" text="No active jobs"/>
+      </HBox>
+    </bottom>
+  </BorderPane>
+</StackPane>

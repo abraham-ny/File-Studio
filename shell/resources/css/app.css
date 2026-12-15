@@ -1,0 +1,140 @@
+/* Palettes. Nothing else in the application names a colour. */
+.theme-light {
+    -fs-bg: #f5f6f8; -fs-surface: #ffffff; -fs-chrome: #eceef2; -fs-border: #d8dce3;
+    -fs-text: #1b1f27; -fs-muted: #5b6472; -fs-hover: #e2e6ed;
+    -fs-warning: #8a5a00; -fs-error: #b3261e; -fs-success: #1e7a3c;
+}
+.theme-dark {
+    -fs-bg: #17191e; -fs-surface: #20232a; -fs-chrome: #1c1f25; -fs-border: #343945;
+    -fs-text: #e7e9ee; -fs-muted: #a3abb9; -fs-hover: #2c313b;
+    -fs-warning: #f0b449; -fs-error: #ff8a80; -fs-success: #5fd08a;
+}
+
+/* Map the palette onto the built-in control theme. */
+.app {
+    -fx-base: -fs-surface;
+    -fx-background: -fs-bg;
+    -fx-control-inner-background: -fs-surface;
+    -fx-accent: -fs-accent;
+    -fx-focus-color: -fs-accent;
+    -fx-faint-focus-color: transparent;
+    -fx-text-background-color: -fs-text;
+    -fx-text-base-color: -fs-text;
+    -fx-background-color: -fs-bg;
+}
+.label { -fx-text-fill: -fs-text; }
+.text-field { -fx-prompt-text-fill: -fs-muted; }
+.text-field:focused { -fx-prompt-text-fill: -fs-muted; }
+
+.tool-bar { -fx-background-color: -fs-chrome; -fx-border-color: -fs-border; -fx-border-width: 0 0 1 0; -fx-padding: 6 10; -fx-spacing: 8; }
+.app-title { -fx-font-weight: bold; -fx-font-size: 1.15em; }
+.icon-button { -fx-background-color: transparent; -fx-padding: 4 6; }
+.icon-button:hover { -fx-background-color: -fs-hover; }
+.icon-button:focused { -fx-border-color: -fs-accent; -fx-border-radius: 3; }
+
+.icon-box { -fx-min-width: 20; -fx-min-height: 20; -fx-max-width: 20; -fx-max-height: 20; }
+.icon { -fx-fill: transparent; -fx-stroke: -fs-text; -fx-stroke-width: 1.5; -fx-stroke-line-cap: round; -fx-stroke-line-join: round; }
+
+.sidebar { -fx-background-color: -fs-chrome; -fx-border-color: -fs-border; -fx-border-width: 0 1 0 0; -fx-padding: 8; -fx-spacing: 2; -fx-pref-width: 210; }
+.sidebar.collapsed { -fx-pref-width: 54; }
+.nav-button { -fx-background-color: transparent; -fx-alignment: center-left; -fx-graphic-text-gap: 10; -fx-padding: 8 8; -fx-background-radius: 6; }
+.collapsed .nav-button { -fx-alignment: center; }
+.nav-button:hover { -fx-background-color: -fs-hover; }
+.nav-button:focused { -fx-border-color: -fs-accent; -fx-border-radius: 6; }
+.nav-button.selected { -fx-background-color: -fs-accent; -fx-text-fill: white; }
+.nav-button.selected .icon { -fx-stroke: white; }
+
+.tab-pane > .tab-header-area > .tab-header-background { -fx-background-color: -fs-chrome; }
+.tab-pane > .tab-header-area > .headers-region > .tab { -fx-background-color: -fs-chrome; -fx-background-radius: 0; -fx-padding: 4 10; }
+.tab-pane > .tab-header-area > .headers-region > .tab:selected { -fx-background-color: -fs-bg; -fx-border-color: -fs-accent; -fx-border-width: 0 0 2 0; }
+.tab .focus-indicator { -fx-border-color: transparent; }
+
+.page-scroll { -fx-background-color: transparent; -fx-padding: 0; }
+.page-scroll > .viewport { -fx-background-color: -fs-bg; }
+.page { -fx-padding: 24 28; -fx-spacing: 12; }
+.page-title { -fx-font-size: 1.7em; -fx-font-weight: bold; }
+.section-title { -fx-font-size: 1.15em; -fx-font-weight: bold; -fx-padding: 8 0 0 0; }
+.card-title { -fx-font-weight: bold; }
+.muted { -fx-text-fill: -fs-muted; }
+.note { -fx-text-fill: -fs-warning; }
+.card { -fx-background-color: -fs-surface; -fx-border-color: -fs-border; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 14; -fx-spacing: 8; }
+.cards { -fx-hgap: 12; -fx-vgap: 12; }
+.module-card { -fx-pref-width: 260; -fx-min-height: 140; }
+.row { -fx-spacing: 8; }
+.list { -fx-spacing: 2; }
+.link-row { -fx-background-color: transparent; -fx-alignment: center-left; -fx-graphic-text-gap: 10; }
+.link-row:hover { -fx-background-color: -fs-hover; }
+
+.settings-tabs { -fx-border-color: -fs-border; }
+.form-body { -fx-padding: 16; -fx-spacing: 12; }
+.form { -fx-hgap: 16; -fx-vgap: 10; }
+.form-label { -fx-min-width: 190; }
+
+.status-bar { -fx-background-color: -fs-chrome; -fx-border-color: -fs-border; -fx-border-width: 1 0 0 0; -fx-padding: 4 10; -fx-spacing: 16; -fx-alignment: center-left; }
+.status-bar .label { -fx-text-fill: -fs-muted; }
+
+.toasts { -fx-spacing: 8; }
+.toast { -fx-background-color: -fs-surface; -fx-border-color: -fs-accent; -fx-border-width: 0 0 0 4; -fx-padding: 10 14; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 2); }
+.toast-warning { -fx-border-color: -fs-warning; }
+.toast-error { -fx-border-color: -fs-error; }
+
+.compact .page { -fx-padding: 12 16; -fx-spacing: 6; }
+.compact .card { -fx-padding: 8; -fx-spacing: 4; }
+.compact .nav-button { -fx-padding: 4 8; }
+.compact .form { -fx-vgap: 4; }
+.compact .module-card { -fx-min-height: 110; }
+
+.module-body { -fx-spacing: 12; }
+.job-actions { -fx-alignment: center-left; }
+.list-cell { -fx-graphic-text-gap: 8; }
+.list-cell:filled:selected .icon { -fx-stroke: white; }
+.action-bar { -fx-background-color: -fs-surface; -fx-border-color: -fs-border; -fx-border-width: 1 0 0 0; -fx-padding: 10 28; }
+
+/* Notification popups: a borderless alert card, in the style of a security product. */
+.popup-root { -fx-background-color: transparent; }
+.popup-card { -fx-background-color: -fs-surface; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: -fs-border; -fx-border-width: 1;
+    -fx-padding: 10 12 10 12; -fx-spacing: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 16, 0.1, 0, 4); }
+.popup-info { -fx-border-color: -fs-accent; }
+.popup-success { -fx-border-color: -fs-success; }
+.popup-warning { -fx-border-color: -fs-warning; }
+.popup-critical { -fx-border-color: -fs-error; -fx-border-width: 1.5; }
+.popup-brand { -fx-text-fill: -fs-muted; -fx-font-size: 0.8em; }
+.popup-close { -fx-background-color: transparent; -fx-text-fill: -fs-muted; -fx-padding: 0 4 0 4; -fx-font-size: 0.9em; }
+.popup-close:hover { -fx-text-fill: -fs-text; -fx-background-color: -fs-hover; -fx-background-radius: 4; }
+.popup-title { -fx-font-weight: bold; -fx-font-size: 1.05em; }
+.popup-body { -fx-text-fill: -fs-muted; }
+.popup-badge { -fx-background-radius: 20; -fx-font-size: 1.5em; -fx-font-weight: bold; -fx-text-fill: white; }
+.popup-badge-info { -fx-background-color: -fs-accent; }
+.popup-badge-success { -fx-background-color: -fs-success; }
+.popup-badge-warning { -fx-background-color: -fs-warning; -fx-text-fill: black; }
+.popup-badge-critical { -fx-background-color: -fs-error; -fx-text-fill: black; }
+.popup-action { -fx-background-color: -fs-chrome; -fx-border-color: -fs-border; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 4 12; }
+.popup-action:hover { -fx-background-color: -fs-hover; }
+.popup-bar { -fx-background-radius: 2; }
+.popup-bar-info { -fx-background-color: -fs-accent; }
+.popup-bar-success { -fx-background-color: -fs-success; }
+.popup-bar-warning { -fx-background-color: -fs-warning; }
+.popup-bar-critical { -fx-background-color: -fs-error; }
+
+/* Dashboard */
+.stat-grid { -fx-hgap: 12; -fx-vgap: 12; }
+.stat-card { -fx-pref-width: 190; -fx-spacing: 2; }
+.stat-value { -fx-font-size: 2em; -fx-font-weight: bold; }
+.stat-label { -fx-text-fill: -fs-muted; }
+.stat-warn .stat-value { -fx-text-fill: -fs-warning; }
+.stat-bad .stat-value { -fx-text-fill: -fs-error; }
+.quick-actions { -fx-hgap: 8; -fx-vgap: 8; }
+.quick-action { -fx-padding: 8 14; }
+.spark { -fx-spacing: 6; -fx-alignment: bottom-left; }
+.spark-bar { -fx-background-color: -fs-accent; -fx-background-radius: 3 3 0 0; }
+.spark-day { -fx-text-fill: -fs-muted; -fx-font-size: 0.8em; }
+.usage-bar { -fx-pref-height: 8; }
+.sev-large { -fx-text-fill: -fs-warning; }
+.sev-sensitive { -fx-text-fill: -fs-error; }
+
+/* Small label such as "New" or "Fixed" in the what's-new window. */
+.badge { -fx-background-color: -fs-hover; -fx-background-radius: 8; -fx-padding: 1 8 1 8; -fx-font-size: 0.85em; -fx-alignment: center; }
+
+/* Roots of the setup and what's-new windows follow the theme like the main window does. */
+.dialog-root { -fx-background-color: -fs-bg; }
+.radio-button, .radio-button .text { -fx-text-fill: -fs-text; }

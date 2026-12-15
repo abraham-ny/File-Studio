@@ -1,0 +1,28 @@
+{"schema_version":1,"controls":[
+ {"id":"action","type":"dropdown","label":"Action","default":"preview","options":[
+   {"value":"preview","label":"Preview only (nothing changes)"},{"value":"apply","label":"Apply the renames"}]},
+ {"id":"mode","type":"dropdown","label":"Rename by","default":"replace","options":[
+   {"value":"replace","label":"Replacing text"},{"value":"case","label":"Changing letter case"},
+   {"value":"affix","label":"Adding a prefix or suffix"},{"value":"number","label":"Numbering"},
+   {"value":"remove","label":"Removing characters"},{"value":"extension","label":"Changing the extension"}]},
+ {"id":"find","type":"text","label":"Find","maxLength":300,"visible_when":{"control":"mode","equals":"replace"}},
+ {"id":"replacement","type":"text","label":"Replace with","maxLength":300,"visible_when":{"control":"mode","equals":"replace"}},
+ {"id":"use_regex","type":"checkbox","label":"Find is a regular expression","default":false,"visible_when":{"control":"mode","equals":"replace"}},
+ {"id":"match_case","type":"checkbox","label":"Match case","default":false,"visible_when":{"control":"mode","equals":"replace"}},
+ {"id":"letter_case","type":"dropdown","label":"Case","default":"lower","options":[
+   {"value":"lower","label":"lowercase"},{"value":"upper","label":"UPPERCASE"},
+   {"value":"title","label":"Title Case"},{"value":"sentence","label":"Sentence case"}],"visible_when":{"control":"mode","equals":"case"}},
+ {"id":"prefix","type":"text","label":"Prefix","maxLength":100,"visible_when":{"control":"mode","equals":"affix"}},
+ {"id":"suffix","type":"text","label":"Suffix (before the extension)","maxLength":100,"visible_when":{"control":"mode","equals":"affix"}},
+ {"id":"number_start","type":"number","label":"Start at","default":1,"min":0,"max":1000000,"visible_when":{"control":"mode","equals":"number"}},
+ {"id":"number_pad","type":"number","label":"Digits","default":3,"min":1,"max":10,"visible_when":{"control":"mode","equals":"number"}},
+ {"id":"number_keep","type":"checkbox","label":"Keep the old name after the number","default":false,"visible_when":{"control":"mode","equals":"number"}},
+ {"id":"remove_chars","type":"text","label":"Characters to remove","maxLength":100,"visible_when":{"control":"mode","equals":"remove"}},
+ {"id":"new_extension","type":"text","label":"New extension (without the dot)","maxLength":20,"visible_when":{"control":"mode","equals":"extension"}},
+ {"type":"separator"},
+ {"id":"include_folders","type":"checkbox","label":"Also rename folders","default":false},
+ {"id":"recursive","type":"checkbox","label":"Include subfolders","default":false},
+ {"id":"include_hidden","type":"checkbox","label":"Include hidden files","default":false,"default_from":"files.includeHidden"},
+ {"id":"only_types","type":"file-types","label":"Only these file types (empty: all)"},
+ {"id":"min_mb","type":"number","label":"Only files at least this big (MB)","default":0,"min":0,"max":1000000},
+ {"id":"modified_days","type":"number","label":"Only files modified in the last N days (0: any)","default":0,"min":0,"max":36500}]}

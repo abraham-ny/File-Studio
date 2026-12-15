@@ -1,0 +1,5 @@
+{"schema_version":1,"id":"cleanup","family":"cleanup","name":"Cleanup",
+ "version":"1.0.0","description":"Remove old temporary files, crash reports, thumbnail caches and similar leftovers to free up space. Scans first; deletes only after you confirm.",
+ "publisher":"FileStudio","type":"module","edition":"free","executable":"cleanup","protocol":1,
+ "presentation":{"mode":"shell-tab","template":"utility","category":"scan","icon":"broom"},
+ "capabilities":["file-read","file-delete"],"minimum_shell_version":"3.0.0","ui":"ui.json"}

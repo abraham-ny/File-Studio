@@ -1,0 +1,9 @@
+{"schema_version":1,"controls":[
+ {"id":"action","type":"dropdown","label":"Action","default":"report","options":[
+   {"value":"report","label":"Report only"},{"value":"quarantine","label":"Move extra copies to quarantine"}]},
+ {"id":"keep","type":"dropdown","label":"Which copy to keep","default":"oldest","options":[
+   {"value":"oldest","label":"The oldest"},{"value":"newest","label":"The newest"},
+   {"value":"shortest","label":"The shortest path"},{"value":"first","label":"The first by name"}]},
+ {"id":"min_kb","type":"number","label":"Ignore files smaller than (KB)","default":1,"min":0,"max":100000000},
+ {"id":"recursive","type":"checkbox","label":"Include subfolders","default":true},
+ {"id":"include_hidden","type":"checkbox","label":"Include hidden files","default":false,"default_from":"files.includeHidden"}]}

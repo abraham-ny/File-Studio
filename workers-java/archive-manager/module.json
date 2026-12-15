@@ -1,0 +1,5 @@
+{"schema_version":1,"id":"archive-manager","family":"archive-manager","name":"Archive Manager","version":"1.0.0",
+ "description":"Look inside, test, extract and create zip, tar, tar.gz, tar.bz2, tar.xz and 7z archives without overwriting anything.",
+ "publisher":"FileStudio","type":"module","edition":"free","executable":"archive-manager.jar","launcher":"java-jar","protocol":1,
+ "presentation":{"mode":"shell-tab","template":"archive-manager","category":"archives"},
+ "capabilities":["file-read","file-create","undo"],"minimum_shell_version":"3.0.0","ui":"ui.json"}

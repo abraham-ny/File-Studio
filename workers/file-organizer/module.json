@@ -1,0 +1,5 @@
+{"schema_version":1,"id":"file-organizer","family":"file-organizer","name":"File Organizer","version":"1.0.0",
+ "description":"Sort files into category folders by type. Previews first, never overwrites, and can be undone.",
+ "publisher":"FileStudio","type":"module","edition":"free","executable":"file-organizer","protocol":1,
+ "presentation":{"mode":"shell-tab","template":"organizer","category":"organize"},
+ "capabilities":["file-read","file-move","file-create","undo"],"minimum_shell_version":"3.0.0","ui":"ui.json"}

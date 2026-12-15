@@ -1,0 +1,5 @@
+{"schema_version":1,"id":"notification-host","family":"notification-host","name":"System notifications","version":"1.0.0",
+ "description":"Shows FileStudio notifications through the operating system (Linux D-Bus, Windows toast, macOS) and reports which action was chosen.",
+ "publisher":"FileStudio","type":"service","edition":"free","executable":"notification-host","protocol":1,
+ "presentation":{"mode":"background","template":"utility","category":"system"},
+ "capabilities":["notifications"],"minimum_shell_version":"3.0.0"}

@@ -1,0 +1,11 @@
+{"schema_version":1,"controls":[
+ {"id":"action","type":"dropdown","label":"What to do","default":"list","options":[
+   {"value":"list","label":"List drives and free space"},
+   {"value":"check","label":"Check for errors (read only)"},
+   {"value":"analyze","label":"Analyze fragmentation"},
+   {"value":"optimize","label":"Optimize (defragment or trim)"},
+   {"value":"repair","label":"Check and fix errors (chkdsk /f)"},
+   {"value":"label","label":"Rename the drive"}]},
+ {"id":"drive","type":"text","label":"Drive (for example D:)","default":"","maxLength":3},
+ {"id":"label","type":"text","label":"New name","default":"","maxLength":32,"visible_when":{"control":"action","equals":"label"}},
+ {"id":"confirm","type":"checkbox","label":"I understand this action changes the disk","default":false}]}

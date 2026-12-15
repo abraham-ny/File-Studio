@@ -1,0 +1,5 @@
+{"schema_version":1,"id":"hello-module","family":"hello-module","name":"Hello Module",
+ "version":"1.0.0","description":"Counts the files in a folder. A starting point for module authors.",
+ "publisher":"Your Name","type":"module","edition":"free","executable":"hello-module","protocol":1,
+ "presentation":{"mode":"shell-tab","template":"scanner","category":"scan"},
+ "capabilities":["file-read"],"minimum_shell_version":"3.0.0","ui":"ui.json"}

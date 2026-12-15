@@ -1,0 +1,8 @@
+{"schema_version":1,"controls":[
+ {"id":"action","type":"dropdown","label":"Action","default":"preview","options":[
+   {"value":"preview","label":"Preview only (nothing changes)"},{"value":"apply","label":"Organize the files"}]},
+ {"id":"mode","type":"dropdown","label":"Files are","default":"move","options":[{"value":"move","label":"Moved"},{"value":"copy","label":"Copied"}]},
+ {"id":"conflict","type":"dropdown","label":"If a file with the same name exists","default":"rename","options":[
+   {"value":"rename","label":"Keep both (add a number)"},{"value":"skip","label":"Skip the file"}]},
+ {"id":"recursive","type":"checkbox","label":"Include subfolders","default":false},
+ {"id":"include_hidden","type":"checkbox","label":"Include hidden files","default":false,"default_from":"files.includeHidden"}]}
