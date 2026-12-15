@@ -31,17 +31,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Zulu FX: the JDK with JavaFX modules and jmods, for compiling and packaging the app.
+      # Liberica Full: the JDK with JavaFX modules and jmods, for compiling and packaging the app.
       - uses: actions/setup-java@v4
         with:
-          distribution: zulu
+          distribution: liberica
           java-version: "25"
           java-package: jdk+fx
       - name: Verify JavaFX modules
         shell: bash
         run: |
           java --list-modules | grep -q '^javafx.controls@' &&
-          java --list-modules | grep -q '^javafx.fxml@'
+          java --list-modules | grep -q '^javafx.fxml@' &&
+          test -f "$JAVA_HOME/jmods/javafx.controls.jmod" &&
+          test -f "$JAVA_HOME/jmods/javafx.fxml.jmod"
 
       - uses: actions/setup-go@v5
         with:
@@ -90,7 +92,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
-          distribution: zulu
+          distribution: liberica
           java-version: "25"
           java-package: jdk+fx
       - uses: actions/setup-go@v5
