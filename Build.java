@@ -467,6 +467,13 @@ public class Build {
             flags.add("--module-path");
             flags.add(join(Stream.of("base", "graphics", "controls", "fxml")
                     .map(n -> Path.of(path, "javafx-" + n + ".jar")).toList()));
+        } else {
+            Path jmods = Path.of(System.getProperty("java.home"), "jmods");
+            if (Files.isRegularFile(jmods.resolve("javafx.controls.jmod"))
+                    && Files.isRegularFile(jmods.resolve("javafx.fxml.jmod"))) {
+                flags.add("--module-path");
+                flags.add(jmods.toString());
+            }
         }
         flags.add("--add-modules");
         flags.add(MODULES);
