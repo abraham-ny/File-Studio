@@ -190,7 +190,7 @@ public class Build {
             javac(testClasses, cp, worker.resolve("test"));
             cp.add(testClasses);
             ProcessBuilder pb = new ProcessBuilder(command("java", List.of(), List.of("-cp", join(cp),
-                    "org.junit.platform.console.ConsoleLauncher", "execute", "--disable-banner", "--fail-if-no-tests",
+                    "org.junit.platform.console.ConsoleLauncher", "--disable-banner", "--fail-if-no-tests",
                     "--scan-classpath", testClasses.toString()))).inheritIO();
             // File names with accents need a UTF-8 file system encoding.
             pb.environment().putIfAbsent("LC_ALL", "C.UTF-8");
@@ -213,7 +213,7 @@ public class Build {
                 "-Dfilestudio.test.devModules=" + DEV_MODULES.toAbsolutePath()));
         System.getProperties().stringPropertyNames().stream().filter(n -> n.startsWith("filestudio."))
                 .forEach(n -> args.add("-D" + n + "=" + System.getProperty(n)));
-        args.addAll(List.of("-cp", join(cp), "org.junit.platform.console.ConsoleLauncher", "execute",
+        args.addAll(List.of("-cp", join(cp), "org.junit.platform.console.ConsoleLauncher",
                 "--disable-banner", "--fail-if-no-tests", "--scan-classpath", testClasses.toString()));
         run(command("java", fxFlags(), args));
         int vet = new ProcessBuilder("go", "test", "./...").directory(Path.of("workers").toFile())
@@ -467,6 +467,13 @@ public class Build {
             flags.add("--module-path");
             flags.add(join(Stream.of("base", "graphics", "controls", "fxml")
                     .map(n -> Path.of(path, "javafx-" + n + ".jar")).toList()));
+        } else {
+            Path jmods = Path.of(System.getProperty("java.home"), "jmods");
+            if (Files.isRegularFile(jmods.resolve("javafx.controls.jmod"))
+                    && Files.isRegularFile(jmods.resolve("javafx.fxml.jmod"))) {
+                flags.add("--module-path");
+                flags.add(jmods.toString());
+            }
         }
         flags.add("--add-modules");
         flags.add(MODULES);
