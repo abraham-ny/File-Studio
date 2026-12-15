@@ -1,0 +1,7 @@
+# Keep line endings identical on every system (Windows checkouts otherwise turn them into CRLF).
+*.go text eol=lf
+*.java text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.md text eol=lf

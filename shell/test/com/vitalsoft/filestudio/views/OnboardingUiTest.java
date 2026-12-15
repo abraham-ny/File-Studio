@@ -328,7 +328,7 @@ class OnboardingUiTest {
                 for (String hidden : new String[] {"update-modules-repo", "update-app-repo", "update-marketplace-url", "telemetry-endpoint"}) {
                     assertNull(w.stage().getScene().getRoot().lookup("#" + hidden), "addresses are built in and not shown: " + hidden);
                 }
-                assertEquals("abraham-ny/Studio-Module-Updates", c.settings().get(com.vitalsoft.filestudio.services.UpdateService.MODULES_KEY));
+                assertEquals("abraham-ny/File-Studio", c.settings().get(com.vitalsoft.filestudio.services.UpdateService.MODULES_KEY));
                 assertEquals("abraham-ny/File-Studio", c.settings().get(com.vitalsoft.filestudio.services.UpdateService.APP_KEY));
                 assertTrue(c.settings().get(com.vitalsoft.filestudio.services.MarketplaceService.URL_KEY).startsWith("https://script.google.com/macros/s/"));
                 c.settings().set(com.vitalsoft.filestudio.services.UpdateService.MODULES_KEY, fx.modulesJson.toString()); // tests point at a local file

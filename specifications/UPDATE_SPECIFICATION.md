@@ -13,7 +13,7 @@ no code signing. Keep two-factor sign-in on the accounts that own the release re
 
 ## Sources
 
-Two repositories as `owner/repo`, built in as the defaults of hidden settings (`abraham-ny/Studio-Module-Updates` for modules, `abraham-ny/File-Studio` for the app). They are not shown or editable in Settings; tests override the keys:
+Two repositories as `owner/repo`, built in as the defaults of hidden settings (both `abraham-ny/File-Studio`: modules and the app are listed in the same release). They are not shown or editable in Settings; tests override the keys:
 
 | Setting | Used for | Address fetched |
 |---|---|---|
@@ -24,8 +24,8 @@ A full URL or a local file path can be given instead (mirrors, tests). Plain `ht
 
 ## Publishing module updates
 
-1. Build the module for each platform and attach the files to a release in the module's own repository.
-2. In the tracker repository, publish a **new release** whose asset is `modules.json`. The updater only reads the
+1. Build the module for each platform and attach the files to a release.
+2. That same release carries `modules.json` (the release workflow does this). The updater only reads the
    latest release, so each release lists everything that is currently current.
 
 ```json

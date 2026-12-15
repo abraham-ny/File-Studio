@@ -50,13 +50,10 @@ Trigger: push a tag `v3.0.0` (after adding the changelog entry), or run the work
    install the `.deb`, start the application, upgrade it with a newer build, uninstall.
 4. `publish`: `workers/releasetool` merges everything into one GitHub Release containing the installers, the changed modules' files,
    **`app.json`**, **`modules.json`**, `SHA256SUMS` and notes taken from the changelog. `modules.json` is merged with the previous release's file, so it
-   always lists every current module and unchanged modules keep their old download addresses. Optionally `modules.json` is also published to a separate
-   tracking repository (repository variable `TRACKER_REPO`, secret `TRACKER_REPO_TOKEN`).
+   always lists every current module and unchanged modules keep their old download addresses.
 
 The update sources are **built into the application** (defaults in `presets/default-settings.json`, no editor in Settings): `app.json` from the latest release of
-`abraham-ny/File-Studio`, `modules.json` from the latest release of `abraham-ny/Studio-Module-Updates`, and the marketplace web app address. The release
-workflow publishes `modules.json` to the tracking repository using the secret **`TRACKER_REPO_TOKEN`** (a fine-grained token with Contents read/write on that repository
-only); without it the workflow ends with a warning and module updates are not visible to installed copies. The workflow also needs "Read and write permissions" for the
+`abraham-ny/File-Studio`, `modules.json` from the same release, and the marketplace web app address. Nothing else is needed to publish: no extra repository and no token. The workflow only needs "Read and write permissions" for the
 `GITHUB_TOKEN` (Settings, Actions, General). Nothing is signed; the updater checks size and SHA-256 only. No rollback exists, by design.
 
 `app.json` lists one file per system: the setup program, the disk image and the `.deb`; the `.rpm` and `.tar.gz` are ordinary downloads. In Settings, Updates,

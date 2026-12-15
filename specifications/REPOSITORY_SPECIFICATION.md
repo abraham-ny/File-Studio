@@ -7,7 +7,7 @@ improved later; see "Known limits".
 
 | Part | Where | Job |
 |---|---|---|
-| Web app | `marketplace-backend/` (Google Apps Script, deployed as a web app) | Publisher accounts and dashboard, admin panel, public JSON for FileStudio |
+| Web app | Google Apps Script, deployed as a web app (source kept outside this repository) | Publisher accounts and dashboard, admin panel, public JSON for FileStudio |
 | Spreadsheet | a private Google Sheet the script owns | Users, Modules, Ratings, Events, Sessions, AuditLog |
 | Shell | `MarketplaceService`, `MarketplaceView` | Reads the catalog, shows grid/list with search, installs, rates |
 | Updater | `package-install`, `remove` commands | Downloads, verifies, unpacks and installs a package; removes marketplace modules |

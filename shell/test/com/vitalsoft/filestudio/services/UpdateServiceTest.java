@@ -32,7 +32,7 @@ class UpdateServiceTest {
             try (AppContext c = AppContext.open(data, List.of(fx.modulesDir))) {
                 UpdateService u = c.updates();
                 assertTrue(u.available());
-                assertEquals("abraham-ny/Studio-Module-Updates", c.settings().get(UpdateService.MODULES_KEY), "built-in source");
+                assertEquals("abraham-ny/File-Studio", c.settings().get(UpdateService.MODULES_KEY), "built-in source");
                 c.settings().set(UpdateService.MODULES_KEY, ""); // the tests never reach the network
                 IOException none = assertThrows(IOException.class, u::check);
                 assertTrue(none.getMessage().contains("no update source"), none.getMessage());

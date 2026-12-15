@@ -30,7 +30,7 @@
     "marketplace.clientId": "",
     "marketplace.view": "grid",
     "marketplace.showIcons": "true",
-    "updates.modulesRepo": "abraham-ny/Studio-Module-Updates",
+    "updates.modulesRepo": "abraham-ny/File-Studio",
     "updates.appRepo": "abraham-ny/File-Studio",
     "app.installedVersion": "",
     "app.installedAt": "",

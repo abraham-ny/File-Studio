@@ -140,8 +140,6 @@ jobs:
       TAG: ${{ needs.prepare.outputs.tag }}
       PRERELEASE: ${{ needs.prepare.outputs.prerelease }}
       GH_TOKEN: ${{ github.token }}
-      # The application reads modules.json from this repository's latest release (fixed in the app), app.json from this one.
-      TRACKER_REPO: ${{ vars.TRACKER_REPO || 'abraham-ny/Studio-Module-Updates' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -171,9 +169,8 @@ jobs:
           base="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG"
 
           # modules.json lists every current module. Unchanged ones keep the addresses from the last release.
-          # The tracking repository is the source of truth for what is currently published; fall back to this repository.
-          if gh release download --repo "$TRACKER_REPO" --pattern modules.json --dir "$GITHUB_WORKSPACE/previous" 2>/dev/null \
-             || gh release download --repo "$GITHUB_REPOSITORY" --pattern modules.json --dir "$GITHUB_WORKSPACE/previous" 2>/dev/null; then
+          # The previous release of this repository (the current "latest") is the source of truth; the first release has none.
+          if gh release download --repo "$GITHUB_REPOSITORY" --pattern modules.json --dir "$GITHUB_WORKSPACE/previous" 2>/dev/null; then
             prev="$GITHUB_WORKSPACE/previous/modules.json"
           else
             prev=""
@@ -199,18 +196,3 @@ jobs:
           # For a tag push the tag exists; for a manual run it is created on this commit.
           gh release create "$TAG" release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "FileStudio $VERSION" --notes-file notes.md $flags
-
-      # FileStudio reads modules.json from the latest release of the tracking repository, so it must be published there.
-      # That repository needs a token that may create releases in it: add the secret TRACKER_REPO_TOKEN to this repository
-      # (a fine-grained personal access token with "Contents: read and write" on the tracking repository only).
-      - name: Publish modules.json to the tracking repository
-        env:
-          TRACKER_TOKEN: ${{ secrets.TRACKER_REPO_TOKEN }}
-        run: |
-          set -eu
-          if [ -z "${TRACKER_TOKEN:-}" ]; then
-            echo "::warning title=Module updates not published::The secret TRACKER_REPO_TOKEN is not set, so modules.json was NOT published to $TRACKER_REPO. App updates are published, but installed copies will not see module updates until modules.json is added to a release there."
-            exit 0
-          fi
-          GH_TOKEN="$TRACKER_TOKEN" gh release create "modules-$VERSION-$GITHUB_RUN_NUMBER" release/modules.json \
-            --repo "$TRACKER_REPO" --title "Modules for FileStudio $VERSION" --notes "Module list published by $GITHUB_REPOSITORY $TAG."

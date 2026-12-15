@@ -43,10 +43,6 @@ jobs:
           go-version-file: workers/go.mod
           cache-dependency-path: workers/go.mod
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
       - name: Download Java libraries
         shell: bash
         run: java Build.java deps
@@ -55,15 +51,12 @@ jobs:
         shell: bash
         working-directory: workers
         run: |
-          test -z "$(gofmt -l .)" || { gofmt -l .; echo "gofmt needed"; exit 1; }
+          # Formatting is checked on Linux only: a Windows checkout can change line endings, which gofmt reports.
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            test -z "$(gofmt -l .)" || { gofmt -l .; echo "gofmt needed"; exit 1; }
+          fi
           go vet ./...
           go test -timeout 300s ./...
-
-      - name: Backend logic tests (Apps Script, run against fakes)
-        shell: bash
-        run: |
-          node marketplace-backend/test/backend.test.js
-          node telemetry-backend/test/backend.test.js
 
       - name: Application tests (Linux, with a virtual display)
         if: runner.os == 'Linux'
