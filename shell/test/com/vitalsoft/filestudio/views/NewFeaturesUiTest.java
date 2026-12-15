@@ -269,7 +269,9 @@ class NewFeaturesUiTest {
             ui(() -> c.watch().addEvents(List.of(
                     new WatchStore.Event(0, System.currentTimeMillis(), "e", "/x/.env", "created", 3, "sensitive"))));
             await("sensitive count on the dashboard", () -> {
-                Label value = (Label) ((javafx.scene.layout.VBox) find(w, "stat-watch-sensitive")).getChildren().get(0);
+                javafx.scene.Node node = find(w, "stat-watch-sensitive");
+                if (node == null) return false;
+                Label value = (Label) ((javafx.scene.layout.VBox) node).getChildren().get(0);
                 return value.getText().equals("1");
             });
             ui(() -> {
