@@ -40,7 +40,7 @@ Batched and best effort: after 25 events, every 15 minutes, and once when FileSt
 `{"ok":true}`; anything else keeps the events for the next try. The queue holds at most 500 events (oldest dropped). The queue is saved to
 `<data>/telemetry/pending.json` only while the feature is on.
 
-## Backend (Apps Script + Sheets, deployed separately)
+## Backend (`telemetry-backend/`, Apps Script + Sheets)
 
 `doPost` validates and appends to **RawEvents**; a daily trigger runs `aggregate()`:
 

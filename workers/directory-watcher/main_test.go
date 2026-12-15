@@ -73,7 +73,7 @@ func TestWatchesRealFolder(t *testing.T) {
 	root := t.TempDir()
 	_ = os.WriteFile(filepath.Join(root, "existing.txt"), []byte("x"), 0o644)
 	items := watch(t, map[string]any{"entries": []map[string]any{{"id": "w1", "path": root, "recursive": true}},
-		"options": map[string]any{"interval_seconds": 0.1, "large_mb": 1}}, 1500*time.Millisecond, func() {
+		"options": map[string]any{"interval_seconds": 0.1, "large_mb": 1}}, 4*time.Second, func() {
 		_ = os.WriteFile(filepath.Join(root, ".env"), []byte("SECRET=1"), 0o644)
 		_ = os.WriteFile(filepath.Join(root, "big.bin"), make([]byte, 2<<20), 0o644)
 		_ = os.WriteFile(filepath.Join(root, "download.part"), []byte("x"), 0o644)

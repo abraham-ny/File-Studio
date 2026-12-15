@@ -474,7 +474,13 @@ public class Build {
     }
 
     static void javac(Path target, List<Path> classpath, Path... sources) throws Exception {
-        List<String> args = new ArrayList<>(List.of("--release", "21", "-encoding", "UTF-8", "-Xlint:all,-module,-path,-processing",
+        // "--release" hides modules that are not part of the standard JDK, and a JDK that bundles JavaFX (Liberica Full) has it
+        // as a system module, so there javac would report "module not found: javafx.controls". Without a javafx.path folder
+        // the same language and class-file level is requested with --source/--target instead.
+        List<String> level = System.getProperty("javafx.path") != null
+                ? List.of("--release", "21") : List.of("--source", "21", "--target", "21");
+        List<String> args = new ArrayList<>(level);
+        args.addAll(List.of("-encoding", "UTF-8", "-Xlint:all,-module,-path,-processing,-options",
                 "-d", target.toString(), "-cp", join(classpath)));
         for (Path source : sources) {
             try (Stream<Path> walk = Files.walk(source)) {
