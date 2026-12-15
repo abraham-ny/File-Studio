@@ -81,9 +81,14 @@ jobs:
 
       - uses: actions/setup-java@v4
         with:
-          distribution: liberica
+          distribution: zulu
           java-version: "25"
           java-package: jdk+fx
+      - name: Verify JavaFX modules
+        shell: bash
+        run: |
+          java --list-modules | grep -q '^javafx.controls@' &&
+          java --list-modules | grep -q '^javafx.fxml@'
 
       - uses: actions/setup-go@v5
         with:
