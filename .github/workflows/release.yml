@@ -123,7 +123,7 @@ jobs:
 
       - name: Install, start, upgrade and uninstall the .deb
         if: runner.os == 'Linux'
-        run: launcher/linux/test-install.sh out/installers/*.deb
+        run: bash launcher/linux/test-install.sh out/installers/*.deb
 
       - uses: actions/upload-artifact@v4
         with:
