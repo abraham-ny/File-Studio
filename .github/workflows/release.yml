@@ -66,13 +66,14 @@ jobs:
     # A system marked optional may fail (for example a runner type that this repository cannot use) without stopping the
     # release; its installer and modules are then simply missing from it.
     continue-on-error: ${{ matrix.optional }}
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
           - { name: linux-amd64, os: ubuntu-latest, optional: false }
           - { name: windows-amd64, os: windows-latest, optional: false }
-          - { name: macos-arm64, os: macos-latest, optional: false }
+          - { name: macos-arm64, os: macos-latest, optional: true }
           - { name: linux-arm64, os: ubuntu-24.04-arm, optional: true }
     env:
       VERSION: ${{ needs.prepare.outputs.version }}
@@ -140,7 +141,10 @@ jobs:
   publish:
     name: Publish the release
     needs: [prepare, build]
-    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    # Runs unless the whole run was cancelled by hand. A build that GitHub never started (macOS runners are sometimes
+    # unavailable, the job then ends "cancelled" without any log) must not block the release: the step below decides
+    # whether the installers that matter are there.
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.test.result == 'success' }}
     runs-on: ubuntu-latest
     env:
       VERSION: ${{ needs.prepare.outputs.version }}
@@ -166,6 +170,24 @@ jobs:
           pattern: components-*
           path: components
           merge-multiple: true
+
+      - name: Check which installers exist
+        run: |
+          set -eu
+          ls -la installers
+          missing=""
+          for pattern in "FileStudio-$VERSION-linux-amd64.deb" "FileStudio-$VERSION-windows-x64-setup.exe"; do
+            if [ ! -f "installers/$pattern" ]; then missing="$missing $pattern"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Required installers are missing:$missing. Not publishing."; exit 1
+          fi
+          if ! ls installers/FileStudio-"$VERSION"-macos-arm64.dmg >/dev/null 2>&1; then
+            echo "::warning::The macOS installer is missing from this release (the macOS build did not run or failed). macOS users get no installer and no app update from it."
+          fi
+          if ! ls installers/FileStudio-"$VERSION"-linux-arm64.deb >/dev/null 2>&1; then
+            echo "::warning::The Linux arm64 installer is missing from this release."
+          fi
 
       - name: Metadata
         working-directory: workers
