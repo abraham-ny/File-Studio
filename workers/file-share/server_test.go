@@ -10,6 +10,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -35,7 +36,9 @@ func fixture(t *testing.T, key string) (*httptest.Server, string, string, *[]str
 	root := filepath.Join(base, "docs")
 	outside := filepath.Join(base, "outside")
 	write(t, filepath.Join(root, "a.txt"), "hello world")
-	write(t, filepath.Join(root, "sub", "<b>.txt"), "x")
+	if runtime.GOOS != "windows" { // Windows does not allow < or > in file names
+		write(t, filepath.Join(root, "sub", "<b>.txt"), "x")
+	}
 	write(t, filepath.Join(root, "page.html"), "<script>alert(1)</script>")
 	write(t, filepath.Join(root, ".hidden"), "h")
 	write(t, filepath.Join(root, ".env"), "SECRET=1")
@@ -92,7 +95,7 @@ func TestListingDownloadAndHiding(t *testing.T) {
 		t.Fatal(h)
 	}
 	code, body, _ = get(t, c, ts.URL+"/docs/sub/")
-	if !strings.Contains(body, "&lt;b&gt;.txt") || strings.Contains(body, "<b>.txt") {
+	if runtime.GOOS != "windows" && (!strings.Contains(body, "&lt;b&gt;.txt") || strings.Contains(body, "<b>.txt")) {
 		t.Fatal("names must be escaped:", body)
 	}
 	code, body, _ = get(t, c, ts.URL+"/docs/a.txt")

@@ -10,6 +10,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -142,7 +143,7 @@ func TestInstallLayoutPointerAndPruning(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(dir, "versions", "1.1.0", "bulk")); err != nil {
 		t.Fatal(err)
 	}
-	if info, _ := os.Stat(filepath.Join(dir, "versions", "1.1.0", "bulk")); info.Mode().Perm()&0o100 == 0 {
+	if info, _ := os.Stat(filepath.Join(dir, "versions", "1.1.0", "bulk")); runtime.GOOS != "windows" && info.Mode().Perm()&0o100 == 0 {
 		t.Fatal("not executable")
 	}
 	e.publish(ModuleEntry{ID: "bulk", Platforms: []Build{e.site.build("bulk", "1.2.0", "linux")}})

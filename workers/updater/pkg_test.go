@@ -6,6 +6,7 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -40,7 +41,7 @@ func TestPackageInstallAndRemove(t *testing.T) {
 	if r.Status != "installed" || e.version("market-tool") != "1.0.0" {
 		t.Fatalf("%+v", r)
 	}
-	if info, _ := os.Stat(filepath.Join(e.opt.ModulesDir, "market-tool", "versions", "1.0.0", "market-tool")); info == nil || info.Mode().Perm()&0o100 == 0 {
+	if info, _ := os.Stat(filepath.Join(e.opt.ModulesDir, "market-tool", "versions", "1.0.0", "market-tool")); info == nil || (runtime.GOOS != "windows" && info.Mode().Perm()&0o100 == 0) {
 		t.Fatal("executable missing or not executable")
 	}
 	if r := e.install("market-tool", "1.0.0", goodZip(t, "market-tool", "1.0.0")); r.Status != "skipped" {

@@ -78,10 +78,18 @@ func flat(n *node, prefix string) []string {
 
 func joined(n *node) string { return strings.Join(flat(n, ""), " ") }
 
+// oddName is a file name with accents and punctuation; Windows does not allow < > or " in names.
+func oddName() string {
+	if runtime.GOOS == "windows" {
+		return "notes é &q.txt"
+	}
+	return "notes é <&> \"q\".txt"
+}
+
 func fixture(t *testing.T) string {
 	root := filepath.Join(t.TempDir(), "Projects")
 	write(t, filepath.Join(root, "App", "src", "Main.java"), "class")
-	write(t, filepath.Join(root, "App", "notes é <&> \"q\".txt"), "")
+	write(t, filepath.Join(root, "App", oddName()), "")
 	write(t, filepath.Join(root, ".secret"), "")
 	write(t, filepath.Join(root, "node_modules", "x.js"), "")
 	write(t, filepath.Join(root, "download.part"), "")
@@ -102,7 +110,7 @@ func TestTreeExclusionsAndMetadata(t *testing.T) {
 		t.Fatal(err)
 	}
 	tree, text := load(t, summary)
-	want := `App:directory App/notes é <&> "q".txt:file App/src:directory App/src/Main.java:file empty:directory`
+	want := "App:directory App/" + oddName() + ":file App/src:directory App/src/Main.java:file empty:directory"
 	if got := joined(tree); got != want {
 		t.Errorf("got  %s\nwant %s", got, want)
 	}
