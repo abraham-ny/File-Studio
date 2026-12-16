@@ -84,9 +84,13 @@ func TestWatchesRealFolder(t *testing.T) {
 	if env == nil || env["event"] != "created" || len(flagList(env)) != 1 || flagList(env)[0] != "sensitive" {
 		t.Error(".env", env)
 	}
-	big := find(items, func(m map[string]any) bool { return strings.HasSuffix(m["path"].(string), "big.bin") })
-	if big == nil || len(flagList(big)) != 1 || flagList(big)[0] != "large" {
-		t.Error("big", big)
+	// Windows can report the new file while it is still empty (size 0) and the large size one poll later as "modified",
+	// so any report of the file that carries the flag counts.
+	big := find(items, func(m map[string]any) bool {
+		return strings.HasSuffix(m["path"].(string), "big.bin") && len(flagList(m)) == 1 && flagList(m)[0] == "large"
+	})
+	if big == nil {
+		t.Error("no large-flag report for big.bin in", items)
 	}
 	if find(items, func(m map[string]any) bool { return m["event"] == "deleted" }) == nil {
 		t.Error("deletion not seen")
