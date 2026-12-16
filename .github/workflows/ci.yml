@@ -109,4 +109,4 @@ jobs:
       - run: java Build.java deps
       - run: java Build.java installer
       - name: Install, start, upgrade, uninstall
-        run: launcher/linux/test-install.sh out/installers/*.deb
+        run: bash launcher/linux/test-install.sh out/installers/*.deb
