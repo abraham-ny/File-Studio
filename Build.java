@@ -80,8 +80,12 @@ public class Build {
     static void build() throws Exception {
         List<Path> libs = jars(LIB.resolve("runtime"));
         if (libs.isEmpty()) fail("No libraries. Run: java Build.java deps");
-        delete(OUT);
+        // Only what this task produces is cleaned: out/package, out/installers and out/components must survive a later
+        // task (the release workflow runs "installer" and then "components").
         Path classes = OUT.resolve("classes");
+        delete(classes);
+        delete(DIST);
+        delete(DEV_MODULES);
         // The runtime is compiled alone so that it cannot come to depend on the shell.
         javac(classes, libs, Path.of("runtime", "src"));
         List<Path> withRuntime = new ArrayList<>(libs);
