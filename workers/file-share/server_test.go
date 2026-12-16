@@ -36,7 +36,8 @@ func fixture(t *testing.T, key string) (*httptest.Server, string, string, *[]str
 	root := filepath.Join(base, "docs")
 	outside := filepath.Join(base, "outside")
 	write(t, filepath.Join(root, "a.txt"), "hello world")
-	if runtime.GOOS != "windows" { // Windows does not allow < or > in file names
+	write(t, filepath.Join(root, "sub", "plain.txt"), "x") // keeps the folder on every system
+	if runtime.GOOS != "windows" {                         // Windows does not allow < or > in file names
 		write(t, filepath.Join(root, "sub", "<b>.txt"), "x")
 	}
 	write(t, filepath.Join(root, "page.html"), "<script>alert(1)</script>")
