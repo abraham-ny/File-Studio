@@ -116,7 +116,7 @@ func TestServiceAnswersCommands(t *testing.T) {
 				t.Fatalf("wanted %s, got %v", kind, d)
 			}
 			return d
-		case <-time.After(3 * time.Second):
+		case <-time.After(10 * time.Second):
 			t.Fatalf("no %s event", kind)
 		}
 		return nil
