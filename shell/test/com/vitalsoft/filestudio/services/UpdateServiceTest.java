@@ -87,6 +87,7 @@ class UpdateServiceTest {
             UpdateFixture fx = UpdateFixture.create(dir, "upd-demo", "1.0.0", "1.1.0", "99.0.0");
             try (AppContext c = AppContext.open(dir.resolve("data"), List.of(fx.modulesDir))) {
                 UpdateService u = c.updates();
+                c.settings().set(UpdateService.APP_KEY, ""); // the built-in source is a real repository, which a test must not reach
                 assertThrows(IOException.class, u::appCheck);
                 c.settings().set(UpdateService.APP_KEY, fx.appJson.toString());
                 var check = u.appCheck();
