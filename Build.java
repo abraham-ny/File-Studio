@@ -73,6 +73,7 @@ public class Build {
             case "package" -> packageApp();
             case "installer" -> installer();
             case "components" -> components();
+            case "pin-deb-dependencies" -> pinDebDependencies(Path.of(args[1]));
             default -> fail("Unknown task: " + args[0]);
         }
     }
@@ -417,6 +418,9 @@ public class Build {
         List<String> deb = new ArrayList<>(List.of("--type", "deb", "--linux-deb-maintainer", "abraham@users.noreply.github.com", "--dest", tmp.toString()));
         deb.addAll(common);
         run(command("jpackage", List.of(), deb));
+        try (Stream<Path> s = Files.list(tmp)) {
+            for (Path p : s.filter(f -> f.getFileName().toString().endsWith(".deb")).toList()) pinDebDependencies(p);
+        }
         if (onPath("rpmbuild")) {
             List<String> rpm = new ArrayList<>(List.of("--type", "rpm", "--dest", tmp.toString()));
             rpm.addAll(common);
@@ -431,6 +435,39 @@ public class Build {
                 if (ext != null) Files.move(p, installers().resolve(base + ext));
             }
         }
+    }
+
+    /**
+     * jpackage fills "Depends:" from the libraries of the machine that builds the package, so a package built on a newer
+     * Ubuntu asked for packages that Debian 13 does not have (libglycin-2-0) and could not be installed there. The list
+     * below names only the libraries that JavaFX and the Java runtime really load, with the older and the "t64" names as
+     * alternatives; everything else they need comes in through these.
+     */
+    static final String DEB_DEPENDS = String.join(", ", "libc6", "zlib1g", "libatomic1", "libx11-6", "libxext6", "libxi6",
+            "libxrender1", "libxtst6", "libxxf86vm1", "libgl1", "libfreetype6", "libfontconfig1",
+            "libasound2t64 | libasound2", "libgtk-3-0t64 | libgtk-3-0", "libglib2.0-0t64 | libglib2.0-0",
+            "libgdk-pixbuf-2.0-0 | libgdk-pixbuf2.0-0", "libcairo2", "libpango-1.0-0", "libpangocairo-1.0-0", "xdg-utils");
+
+    static void pinDebDependencies(Path deb) throws Exception {
+        Path dir = OUT.resolve("deb-edit");
+        delete(dir);
+        run(List.of("dpkg-deb", "-R", deb.toString(), dir.toString()));
+        Path control = dir.resolve("DEBIAN").resolve("control");
+        List<String> lines = new ArrayList<>(Files.readAllLines(control));
+        boolean replaced = false;
+        for (int i = 0; i < lines.size(); i++) {
+            if (lines.get(i).startsWith("Depends:")) {
+                lines.set(i, "Depends: " + DEB_DEPENDS);
+                replaced = true;
+            }
+        }
+        if (!replaced) lines.add("Depends: " + DEB_DEPENDS);
+        Files.write(control, lines);
+        Path fixed = deb.resolveSibling(deb.getFileName() + ".fixed");
+        run(List.of("dpkg-deb", "--root-owner-group", "-Zxz", "-b", dir.toString(), fixed.toString()));
+        Files.move(fixed, deb, StandardCopyOption.REPLACE_EXISTING);
+        delete(dir);
+        System.out.println("Pinned the dependencies of " + deb.getFileName());
     }
 
     static boolean onPath(String tool) {

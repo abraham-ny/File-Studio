@@ -110,3 +110,6 @@ jobs:
       - run: java Build.java installer
       - name: Install, start, upgrade, uninstall
         run: bash launcher/linux/test-install.sh out/installers/*.deb
+      - name: Install on a clean Debian 13 (apt resolves the dependencies)
+        continue-on-error: true  # new check: a failure shows as a warning until it has proven reliable
+        run: bash launcher/linux/test-debian.sh out/installers/*linux-amd64.deb debian:13
