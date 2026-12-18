@@ -313,8 +313,9 @@ class NewFeaturesUiTest {
                 assertEquals(Color.TRANSPARENT, first.stage().getScene().getFill());
                 assertTrue(first.stage().isShowing());
                 assertEquals(2, w.popups().openCount(), "the third waits");
-                assertNotEquals(w.popups().popups().get(0).stage().getY(), w.popups().popups().get(1).stage().getY(), "stacked");
             });
+            // Positions are set after the layout pass, so on a slow machine both windows briefly share one position.
+            await("stacked", () -> w.popups().popups().get(0).stage().getY() != w.popups().popups().get(1).stage().getY());
             Thread.sleep(600);
             shotPopups(w, "popups-light");
             // Pause on hover: while the pointer is inside, the popup survives past its time.

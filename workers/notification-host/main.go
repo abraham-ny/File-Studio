@@ -38,7 +38,6 @@ func serve(ctx context.Context, report *sdk.Reporter, raw json.RawMessage) (map[
 	}
 	defer a.Shutdown()
 	actions := a.SupportsActions()
-	report.Item(event{Event: "ready", Adapter: a.Name(), Actions: &actions})
 
 	report.OnCommand(func(name string, data json.RawMessage) {
 		switch name {
@@ -67,6 +66,9 @@ func serve(ctx context.Context, report *sdk.Reporter, raw json.RawMessage) (map[
 			}
 		}
 	})
+	// "ready" is sent only after the commands are handled: the shell sends its first notice the moment it sees "ready",
+	// and a command that arrives before the handler exists would be lost.
+	report.Item(event{Event: "ready", Adapter: a.Name(), Actions: &actions})
 	for {
 		select {
 		case e := <-a.Events():
