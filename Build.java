@@ -563,10 +563,24 @@ public class Build {
         }
     }
 
+    /** Maven Central answers shared CI runners with HTTP 429 now and then, so a failed download is retried a few times. */
     static byte[] download(String url) throws IOException {
-        try (InputStream in = URI.create(url).toURL().openStream()) {
-            return in.readAllBytes();
+        IOException last = null;
+        for (int attempt = 1; attempt <= 5; attempt++) {
+            try (InputStream in = URI.create(url).toURL().openStream()) {
+                return in.readAllBytes();
+            } catch (IOException e) {
+                last = e;
+                System.out.println("Download failed (attempt " + attempt + " of 5): " + e.getMessage());
+                try {
+                    Thread.sleep(attempt * 5000L);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                    throw e;
+                }
+            }
         }
+        throw last;
     }
 
     static List<Path> jars(Path dir) throws IOException {
