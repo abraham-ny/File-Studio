@@ -74,6 +74,7 @@ public class Build {
             case "installer" -> installer();
             case "components" -> components();
             case "pin-deb-dependencies" -> pinDebDependencies(Path.of(args[1]));
+            case "list-jmod-bin" -> System.out.println(String.join("\n", jmodBinEntries(Path.of(args[1]), args[2])));
             default -> fail("Unknown task: " + args[0]);
         }
     }
@@ -334,7 +335,14 @@ public class Build {
         if (platform.equals("macos")) {
             args.addAll(List.of("--mac-package-identifier", "com.vitalsoft.filestudio", "--mac-package-name", "FileStudio"));
         }
+        if (platform.equals("windows")) {
+            // JavaFX loads glass.dll and prism_*.dll through java.library.path, which on Windows ends with the user's PATH. A
+            // developer machine with another JavaFX first on PATH (Liberica 11 Full, say) made the JVM load that glass.dll and
+            // crash inside jvm.dll. Looking only in the app's own runtime makes the result independent of PATH.
+            args.addAll(List.of("--java-options", "-Djava.library.path=$ROOTDIR/runtime/bin"));
+        }
         run(command("jpackage", List.of(), args));
+        if (platform.equals("windows") && jmods) ensureWindowsJavaFxNatives();
         Path app = appDir();
         copy(DIST.resolve("modules"), app.resolve("modules"));
         copy(DIST.resolve("updater"), app.resolve("updater"));
@@ -347,6 +355,58 @@ public class Build {
             }
         }
         System.out.println("App image: " + appImage());
+    }
+
+    /** Names of the files that a JMOD keeps under bin/ and that end with the suffix ("jmod list" prints one entry per line). */
+    static List<String> jmodBinEntries(Path jmod, String suffix) throws Exception {
+        Path tool = Path.of(System.getProperty("java.home"), "bin", System.getProperty("os.name").startsWith("Windows") ? "jmod.exe" : "jmod");
+        Process process = new ProcessBuilder(tool.toString(), "list", jmod.toString()).redirectErrorStream(true).start();
+        String output = new String(process.getInputStream().readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        if (process.waitFor() != 0) throw new IOException("jmod list failed for " + jmod + ":\n" + output);
+        List<String> names = new ArrayList<>();
+        for (String line : output.split("\\R")) {
+            String entry = line.trim().replace('\\', '/');
+            if (entry.startsWith("bin/") && entry.endsWith(suffix)) names.add(entry.substring("bin/".length()));
+        }
+        return names;
+    }
+
+    /**
+     * The JavaFX libraries (glass.dll, prism_*.dll, ...) must sit in the image's runtime\bin: that is where the launcher now
+     * looks for them. They normally come from the JavaFX jmods; if jlink left any out, they are copied from the JDK that is
+     * building (same version) and the build stops if one still cannot be found.
+     */
+    static void ensureWindowsJavaFxNatives() throws Exception {
+        Path home = Path.of(System.getProperty("java.home"));
+        Path runtimeBin = appImage().resolve("runtime").resolve("bin");
+        java.util.TreeSet<String> wanted = new java.util.TreeSet<>();
+        for (String module : new String[] {"javafx.base", "javafx.graphics", "javafx.controls", "javafx.fxml"}) {
+            Path jmod = home.resolve("jmods").resolve(module + ".jmod");
+            if (Files.exists(jmod)) wanted.addAll(jmodBinEntries(jmod, ".dll"));
+        }
+        if (wanted.isEmpty()) {
+            for (String n : new String[] {"glass.dll", "prism_common.dll", "prism_d3d.dll", "prism_sw.dll", "javafx_font.dll", "javafx_iio.dll", "decora_sse.dll"}) {
+                if (Files.exists(home.resolve("bin").resolve(n))) wanted.add(n);
+            }
+        }
+        System.out.println("JavaFX libraries the build expects in runtime/bin: " + wanted);
+        List<String> missing = new ArrayList<>();
+        for (String name : wanted) {
+            Path target = runtimeBin.resolve(name);
+            if (Files.exists(target)) continue;
+            Path source = home.resolve("bin").resolve(name);
+            if (Files.exists(source)) {
+                Files.copy(source, target);
+                System.out.println("Copied " + name + " from the JDK into the runtime (jlink had not).");
+            } else {
+                missing.add(name);
+            }
+        }
+        if (!Files.exists(runtimeBin.resolve("glass.dll"))) missing.add("glass.dll");
+        if (!missing.isEmpty()) fail("The Windows runtime lacks JavaFX libraries: " + missing);
+        try (Stream<Path> s = Files.list(runtimeBin)) {
+            System.out.println("DLLs in runtime/bin: " + s.map(p -> p.getFileName().toString()).filter(n -> n.endsWith(".dll")).sorted().toList());
+        }
     }
 
     /** macOS only: builds the .icns from the master PNG with iconutil. */

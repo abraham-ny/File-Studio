@@ -113,3 +113,25 @@ jobs:
       - name: Install on a clean Debian 13 (apt resolves the dependencies)
         continue-on-error: true  # new check: a failure shows as a warning until it has proven reliable
         run: bash launcher/linux/test-debian.sh out/installers/*linux-amd64.deb debian:13
+
+  package-windows:
+    name: Package check (Windows app image starts)
+    runs-on: windows-latest
+    needs: test
+    continue-on-error: true  # a Windows check that is new; shown as a warning until it has proven reliable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: liberica
+          java-version: "25"
+          java-package: jdk+fx
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: workers/go.mod
+          cache-dependency-path: workers/go.mod
+      - run: java Build.java deps
+      - run: java Build.java package
+      - name: Start the app with a decoy glass.dll first on PATH
+        shell: pwsh
+        run: ./launcher/windows/smoke-test.ps1 out/package/FileStudio
