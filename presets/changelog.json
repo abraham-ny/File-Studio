@@ -2,6 +2,16 @@
   "schema_version": 1,
   "versions": [
     {
+      "version": "3.0.1",
+      "date": "2026-12-19",
+      "title": "Install fixes",
+      "changes": [
+        {"type": "fixed", "text": "Windows: the app could crash on start when another Java or JavaFX was on the PATH. It now always uses its own JavaFX libraries."},
+        {"type": "fixed", "text": "Linux: the .deb package can be installed on current Debian releases again."},
+        {"type": "fixed", "text": "Notification host: the notification handler is ready before the host reports it is ready."}
+      ]
+    },
+    {
       "version": "3.0.0",
       "date": "2026-12-16",
       "title": "FileStudio 3",
